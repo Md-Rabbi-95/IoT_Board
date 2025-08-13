@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IoTBoard • Real-time Devices</title>
+  <link rel="stylesheet" href="/static/dashboard/css/styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">IoTBoard</div>
+    <div class="stats" id="globalStats">
+      <span id="statTotal">Total: 0</span>
+      <span id="statOn">ON: 0</span>
+      <span id="statOff">OFF: 0</span>
+      <span id="statOffline">OFFLINE: 0</span>
+      <span id="statTotalPower">Σ Power: 0 W</span>
+      <span id="statCost">Cost (today est.): ৳0.00</span>
+    </div>
+    <div class="actions">
+      <label>৳/kWh:
+        <input type="number" id="unitPrice" step="0.01" min="0" />
+      </label>
+      <button id="btnUpdatePrice">Update</button>
+      <button id="btnAdd">Add Device</button>
+      <button id="btnDiscover">Discover</button>
+      <select id="sortBy">
+        <option value="name">Sort: Name</option>
+        <option value="status">Sort: Status</option>
+        <option value="power">Sort: Power</option>
+        <option value="updated">Sort: Last Updated</option>
+      </select>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="grid" class="grid"></div>
+  </main>
+
+  <!-- Modal for device details -->
+  <div id="modal" class="modal hidden">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <h2 id="mName">Device</h2>
+          <div class="badge" id="mStatus">OFFLINE</div>
+        </div>
+        <button class="close" id="mClose">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="kv">
+          <div><b>Power</b> <span id="mPower">-</span></div>
+          <div><b>Voltage</b> <span id="mVolt">-</span></div>
+          <div><b>Current</b> <span id="mCurr">-</span></div>
+          <div><b>Energy</b> <span id="mEnergy">-</span></div>
+          <div><b>Cost (live est.)</b> <span id="mCost">৳0.00</span></div>
+        </div>
+
+        <div class="range">
+          <input id="dateStart" placeholder="Start (YYYY-MM-DD HH:mm)">
+          <input id="dateEnd" placeholder="End (YYYY-MM-DD HH:mm)">
+          <button id="btnLoadRange">Load Range</button>
+          <!-- NEW: Go Live button -->
+          <button id="btnGoLive" class="hidden">Go Live</button>
+        </div>
+
+        <div class="chart-block"><canvas id="chartPower"></canvas></div>
+        <div class="chart-block"><canvas id="chartVolt"></canvas></div>
+        <div class="chart-block"><canvas id="chartCurr"></canvas></div>
+
+        <div class="row">
+          <button id="btnToggle">Toggle</button>
+          <button id="btnEdit">Edit</button>
+          <button id="btnRediscover">Re-find IP</button>
+          <button id="btnDelete" class="danger">Delete</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal for add/edit -->
+  <div id="modalForm" class="modal hidden">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 id="fTitle">Add Device</h2>
+        <button class="close" id="fClose">×</button>
+      </div>
+      <div class="modal-body">
+        <form id="devForm">
+          <!-- JSON paste autofill -->
+          <div class="json-import">
+            <label>Paste Tuya/TinyTuya JSON
+              <textarea id="jsonPaste" placeholder='Paste the JSON here (supports TinyTuya wizard or Tuya cloud "result" format)' rows="6"></textarea>
+            </label>
+            <div class="row">
+              <button type="button" id="btnParseJson">Parse JSON → Fill Form</button>
+            </div>
+            <div class="muted" style="font-size:12px;color:#8a94a7">
+              Tips: We map fields automatically. <code>id → Device ID</code>, <code>uuid → UUID</code>, <code>ip → IP</code>, <code>local_key → Local Key</code>, <code>name → Name</code>, <code>category → Category</code>.
+              If the JSON contains <code>{"result":[...]}</code>, we take the first item.
+            </div>
+          </div>
+
+          <label>Name <input name="name" required></label>
+          <label><input type="checkbox" name="is_dummy"> Dummy device</label>
+          <label>Device ID <input name="device_id"></label>
+          <label>UUID <input name="uuid"></label>
+          <label>IP <input name="ip" placeholder="192.168.x.x"></label>
+          <label>Local Key <input name="local_key"></label>
+          <label>Version <input name="version" value="3.5"></label>
+          <label>Category <input name="category" placeholder="cz"></label>
+          <label>৳/kWh override (optional) <input name="unit_price_override_tk" type="number" step="0.01"></label>
+          <div class="row">
+            <button type="submit" id="fSave">Save</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/dashboard/js/app.js?v=1.0.7"></script>
+  <div id="toast" class="toast hidden"></div>
+</body>
+</html>

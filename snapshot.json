@@ -1,0 +1,49 @@
+{
+    "timestamp": 1755028721.6564875,
+    "devices": [
+        {
+            "id": "bf52f933daca3ce0dbzsc7",
+            "ip": "192.168.0.125",
+            "uuid": "d44aa3e07dbe3218",
+            "active": 2,
+            "encrypt": true,
+            "productKey": "uqehhcrmk5depvtl",
+            "token": true,
+            "wf_cfg": true,
+            "sl": 0,
+            "clientLink": 2,
+            "name": "Smart Plug",
+            "key": "DYePUg]Plk2{S?q`",
+            "mac": "c0:f8:53:54:b1:9c",
+            "ability": 0,
+            "dev_type": "default",
+            "err": "",
+            "type": "default",
+            "dps": {
+                "dps": {
+                    "1": true,
+                    "9": 0,
+                    "17": 25,
+                    "18": 1349,
+                    "19": 1688,
+                    "20": 2354,
+                    "21": 1,
+                    "22": 564,
+                    "23": 29794,
+                    "24": 16088,
+                    "25": 2580,
+                    "26": 0,
+                    "38": "memory",
+                    "39": "relay",
+                    "40": false,
+                    "41": "",
+                    "42": "",
+                    "43": "",
+                    "51": false
+                }
+            },
+            "origin": "broadcast",
+            "ver": "3.5"
+        }
+    ]
+}
